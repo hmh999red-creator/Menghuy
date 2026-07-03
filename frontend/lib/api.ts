@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export type Project = {
   id: number;
@@ -16,13 +16,15 @@ export type ContactPayload = {
 };
 
 export async function fetchProjects(): Promise<Project[]> {
-  const res = await fetch(`${API_URL}/api/projects`, {
-    next: { revalidate: 3600 },
-  });
-
-  if (!res.ok) return [];
-
-  return res.json();
+  try {
+    const res = await fetch(`${API_URL}/api/projects`, {
+      next: { revalidate: 3600 },
+    });
+    if (!res.ok) return [];
+    return res.json();
+  } catch {
+    return [];
+  }
 }
 
 export async function submitContact(data: ContactPayload): Promise<{ success: boolean }> {
