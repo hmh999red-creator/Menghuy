@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@variant dark (&:is(.dark *));
+
+@theme {
+  --color-accent: #475569;
+  --color-accent-hover: #334155;
+  --color-muted: #6b7280;
+}
+
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --bg-surface: #f9fafb;
+  --border: #e5e7eb;
+}
+
+.dark {
+  --bg: #0a0a0a;
+  --fg: #f5f5f5;
+  --bg-surface: #111111;
+  --border: #27272a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #475569;
+  color: #ffffff;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(71, 85, 105, 0.35); }
+  70% { box-shadow: 0 0 0 14px rgba(71, 85, 105, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(71, 85, 105, 0); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes gradient-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes fade-right {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.6s ease both;
+}
+
+.hero-gradient {
+  background: linear-gradient(-45deg, #ffffff, #f1f5f9, #ffffff, #e2e8f0);
+  background-size: 400% 400%;
+  animation: gradient-flow 18s ease infinite;
+}
+
+.dark .hero-gradient {
+  background: linear-gradient(-45deg, #0a0a0a, #0f172a, #0a0a0a, #111827);
+  background-size: 400% 400%;
+  animation: gradient-flow 18s ease infinite;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
